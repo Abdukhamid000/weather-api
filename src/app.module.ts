@@ -28,7 +28,7 @@ import { WeatherModule } from './weather/weather.module.js';
       isGlobal: true,
       async useFactory(config: ConfigService) {
         const redisStore = createKeyv(
-          `redis://:${config.getOrThrow('REDIS_PASSWORD')}@localhost:6379`,
+          `redis://:${config.getOrThrow('REDIS_PASSWORD')}@${config.getOrThrow('REDIS_HOST')}:6379`,
         );
         redisStore.on('error', (err) => console.error('Redis error:', err));
 

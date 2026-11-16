@@ -20,7 +20,7 @@ pnpm install
 cp .env.example .env
 ```
 
-Set `REDIS_PASSWORD` in `.env` to a non-empty password. The Compose service uses this password to protect Redis, and the application uses it to connect. The application currently connects to Redis on `localhost:6379`.
+Set `REDIS_PASSWORD` in `.env` to a non-empty password. The Compose services use this password to protect Redis and connect the API to it.
 
 The `.env.example` file also includes `PORT` and `WEATHER_BASE_URL`. The weather service uses `WEATHER_BASE_URL` as its upstream base URL.
 
@@ -28,15 +28,16 @@ The `.env.example` file also includes `PORT` and `WEATHER_BASE_URL`. The weather
 
 ## Run the service
 
-Start Redis:
+Build and start the API and Redis with Docker Compose:
+
+```bash
+docker compose up --build -d
+```
+
+To run the API locally in development mode instead, start Redis with Compose:
 
 ```bash
 docker compose up -d redis
-```
-
-Start the API in development mode:
-
-```bash
 pnpm run start:dev
 ```
 
